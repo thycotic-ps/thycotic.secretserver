@@ -22,3 +22,11 @@ Describe "$commandName verify parameters" {
         }
     }
 }
+Describe "$commandName request" {
+    It "sends the session Take" {
+        # Invoke-TssApi is a private binary cmdlet Pester cannot mock; port 1 refuses the call.
+        $session = [Thycotic.PowerShell.Authentication.Session]@{ ApiUrl = 'https://127.0.0.1:1/api/v1'; AccessToken = 'x'; TokenType = 'bearer'; Take = 250 }
+        $verbose = Get-TssGroupRole -TssSession $session -Id 7 -Verbose -ErrorAction SilentlyContinue -WarningAction SilentlyContinue 4>&1
+        $verbose.Message | Should -Contain 'Performing the operation GET https://127.0.0.1:1/api/v1/groups/7/roles?take=250'
+    }
+}

@@ -46,6 +46,7 @@ function Get-TssGroupRole {
             foreach ($group in $Id) {
                 $restResponse = $null
                 $uri = $TssSession.ApiUrl, 'groups', $group, 'roles' -join '/'
+                $uri = $uri, "take=$($TssSession.Take)" -join '?'
                 $invokeParams.Uri = $uri
                 $invokeParams.Method = 'GET'
 
