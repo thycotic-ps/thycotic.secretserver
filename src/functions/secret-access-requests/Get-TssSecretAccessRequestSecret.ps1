@@ -46,10 +46,11 @@ function Get-TssSecretAccessRequestSecret {
             foreach ($secret in $SecretId) {
                 $restResponse = $null
                 $uri = $TssSession.ApiUrl, 'secret-access-requests', 'secrets', $secret -join '/'
+                $uri = $uri, "take=$($TssSession.Take)" -join '?'
                 $invokeParams.Uri = $uri
                 $invokeParams.Method = 'GET'
 
-                Write-Verbose "Performing the operation $($invokeParams.Method) $uri with $body"
+                Write-Verbose "Performing the operation $($invokeParams.Method) $($invokeParams.Uri)"
                 try {
                     $apiResponse = Invoke-TssApi @invokeParams
                     $restResponse = . $ProcessResponse $apiResponse

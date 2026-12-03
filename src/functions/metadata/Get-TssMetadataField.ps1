@@ -38,6 +38,7 @@ function Get-TssMetadataField {
         if ($tssParams.ContainsKey('TssSession') -and $TssSession.IsValidSession()) {
             Compare-TssVersion $TssSession '10.9.000064' $PSCmdlet.MyInvocation
             $uri = $TssSession.ApiUrl, 'metadata', 'fields' -join '/'
+            $uri = $uri, "take=$($TssSession.Take)" -join '?'
             $invokeParams.Uri = $uri
             $invokeParams.Method = 'GET'
 

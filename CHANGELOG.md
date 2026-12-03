@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.64.0 -- unreleased
+
+### Bug Fixes
+
+* `Get-TssListOption`, `Get-TssGroupRole`, `Get-TssFolderAudit`, `Get-TssMetadataField` and `Get-TssSecretAccessRequestSecret` - send `take=$TssSession.Take` on the request. Their endpoints are paged, and without `take` Secret Server returned only its default first page, whatever the session's Take. `Get-TssListOption` joins `take` and the `-Category` filter into one query string, and now URL-encodes the category name, so a name containing `&`, `#` or spaces is sent intact. `Get-TssListCategory` is unchanged: its endpoint is not paged and already returns every category. Fixes #489.
+* `Get-TssSecretAccessRequestSecret` - the `-Verbose` request line no longer ends in a stray "with", matching the other cmdlets.
+
+### Tests
+
+* The five cmdlets above gain a request test that checks the URI in the `-Verbose` output carries the session Take (and, for `Get-TssListOption`, both `-Category` forms).
+
 ## 0.63.0 -- unreleased
 
 ### General Updates
