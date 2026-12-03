@@ -63,14 +63,16 @@ function Get-TssListOption {
             foreach ($list in $Id) {
                 $restResponse = $null
                 $uri = $TssSession.ApiUrl, 'lists', $list, 'options' -join '/'
+                $query = @("take=$($TssSession.Take)")
                 if ($tssParams.ContainsKey('Category')) {
                     if ([string]::IsNullOrEmpty($Category)) {
-                        $uri = $uri, 'filter.nullCategoryIsUncategorized=true' -join '?'
+                        $query += 'filter.nullCategoryIsUncategorized=true'
                     }
                     else {
-                        $uri = $uri, "filter.category=$Category" -join '?'
+                        $query += "filter.category=$([uri]::EscapeDataString($Category))"
                     }
                 }
+                $uri = $uri, ($query -join '&') -join '?'
                 $invokeParams.Uri = $uri
                 $invokeParams.Method = 'GET'
 
